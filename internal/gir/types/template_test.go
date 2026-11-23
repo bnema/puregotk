@@ -8,7 +8,7 @@ import (
 func TestTransferNoneClassReturnEmitsIncreaseRef(t *testing.T) {
 	kinds := KindMap{}
 	kinds.Add("Gdk", "Display", ClassesType, nil)
-	imports := NewImportSet("gdk", "github.com/bnema/puregotk/v4", nil)
+	imports := NewImportSet("gdk", "bnema.dev/puregotk/v4", nil)
 	ret := (&ReturnValue{
 		TransferOwnership: TransferOwnership{TransferOwnership: "none"},
 		AnyType: AnyType{Type: &Type{Name: "Display", CType: "GdkDisplay*"}},

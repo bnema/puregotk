@@ -3,8 +3,8 @@ package core
 import (
 	"runtime"
 
-	"github.com/bnema/purego"
-	"github.com/bnema/puregotk/v4/gobject/types"
+	"bnema.dev/purego"
+	"bnema.dev/puregotk/v4/gobject/types"
 )
 
 // fastCallSupported limits the reflection-free path to 64-bit targets where the

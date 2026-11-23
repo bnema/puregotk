@@ -97,7 +97,7 @@ for revision in ('baseline', 'head'):
     values[revision] = samples
 
 with open(os.path.join(out, 'summary.txt'), 'w', encoding='utf-8') as report:
-    report.write('metric: sum of github.com/bnema/puregotk inittrace rows before main\n')
+    report.write('metric: sum of bnema.dev/puregotk inittrace rows before main\n')
     for revision, samples in values.items():
         report.write(f'{revision} raw samples (clock_ms,bytes,allocs): {samples}\n')
         report.write(f'{revision} medians (clock_ms,bytes,allocs): ' +

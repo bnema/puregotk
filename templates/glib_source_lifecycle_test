@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/bnema/purego"
+	"bnema.dev/purego"
 )
 
 const (

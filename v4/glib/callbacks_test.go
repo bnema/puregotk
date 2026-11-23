@@ -3,7 +3,7 @@ package glib
 import (
 	"testing"
 
-	"github.com/bnema/purego"
+	"bnema.dev/purego"
 )
 
 func TestRemoveCallbackByHandlerUnrefsPuregoCallbackSlot(t *testing.T) {

@@ -6,11 +6,11 @@
     "type": "file"
   },
   {
-    "dest": "vendor/github.com/bnema/purego",
+    "dest": "vendor/bnema.dev/purego",
     "sha256": "b0dd74e5fdd0c4a4764271363b0baedb8db8f05601c8c57a8888984d30b96e91",
     "strip-components": 3,
     "type": "archive",
-    "url": "https://proxy.golang.org/github.com/bnema/purego/@v/v0.11.0-bnema.2.zip"
+    "url": "https://proxy.golang.org/bnema.dev/purego/@v/v0.11.0-bnema.2.zip"
   },
   {
     "dest": "vendor/github.com/dennwc/flatpak-go-mod",

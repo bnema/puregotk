@@ -3,8 +3,8 @@ package gdk
 import (
 	"errors"
 
-	"github.com/bnema/puregotk/pkg/core"
-	"github.com/bnema/puregotk/v4/glib"
+	"bnema.dev/puregotk/pkg/core"
+	"bnema.dev/puregotk/v4/glib"
 )
 
 var errDmabufTextureBuildFailed = errors.New("gdk dmabuf texture build failed")

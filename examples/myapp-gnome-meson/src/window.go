@@ -6,11 +6,11 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/bnema/puregotk/examples/mylib-gtk-meson-go/mylibgtkmeson"
-	"github.com/bnema/puregotk/v4/adw"
-	"github.com/bnema/puregotk/v4/glib"
-	"github.com/bnema/puregotk/v4/gobject"
-	"github.com/bnema/puregotk/v4/gtk"
+	"bnema.dev/puregotk/examples/mylib-gtk-meson-go/mylibgtkmeson"
+	"bnema.dev/puregotk/v4/adw"
+	"bnema.dev/puregotk/v4/glib"
+	"bnema.dev/puregotk/v4/gobject"
+	"bnema.dev/puregotk/v4/gtk"
 )
 
 var gTypeWindow gobject.Type

@@ -1,6 +1,6 @@
 package core
 
-import "github.com/bnema/puregotk/internal/core"
+import "bnema.dev/puregotk/internal/core"
 
 type (
 	LibraryOpener       = core.LibraryOpener

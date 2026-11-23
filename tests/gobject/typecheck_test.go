@@ -5,7 +5,7 @@ package gobject_test
 import (
 	"testing"
 
-	"github.com/bnema/puregotk/v4/gobject"
+	"bnema.dev/puregotk/v4/gobject"
 )
 
 func TestTypeCheckInstanceIsAPtrNil(t *testing.T) {

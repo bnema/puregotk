@@ -14,8 +14,8 @@ import (
 	"strings"
 	"text/template"
 
-	"github.com/bnema/puregotk/internal/gir/types"
-	"github.com/bnema/puregotk/internal/gir/util"
+	"bnema.dev/puregotk/internal/gir/types"
+	"bnema.dev/puregotk/internal/gir/util"
 	"mvdan.cc/gofumpt/format"
 )
 

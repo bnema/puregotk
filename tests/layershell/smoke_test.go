@@ -5,7 +5,7 @@ package layershell_test
 import (
 	"testing"
 
-	"github.com/bnema/puregotk/v4/layershell"
+	"bnema.dev/puregotk/v4/layershell"
 )
 
 func TestAvailable(t *testing.T) {

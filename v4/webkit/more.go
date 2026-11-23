@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"unsafe"
 
-	"github.com/bnema/purego"
-	"github.com/bnema/puregotk/pkg/core"
-	"github.com/bnema/puregotk/v4/glib"
-	"github.com/bnema/puregotk/v4/gobject"
+	"bnema.dev/purego"
+	"bnema.dev/puregotk/pkg/core"
+	"bnema.dev/puregotk/v4/glib"
+	"bnema.dev/puregotk/v4/gobject"
 )
 
 // WebContextOptions contains construct-only properties for creating a WebContext.

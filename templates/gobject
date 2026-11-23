@@ -5,9 +5,9 @@ import (
 	"reflect"
 	"unsafe"
 
-	"github.com/bnema/puregotk/pkg/core"
-	"github.com/bnema/puregotk/v4/glib"
-	"github.com/bnema/puregotk/v4/gobject/types"
+	"bnema.dev/puregotk/pkg/core"
+	"bnema.dev/puregotk/v4/glib"
+	"bnema.dev/puregotk/v4/gobject/types"
 )
 
 type Ptr interface {

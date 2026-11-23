@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/bnema/puregotk/pkg/core"
+	"bnema.dev/puregotk/pkg/core"
 )
 
 func TestLazyResolverCachesLibraryAndSymbol(t *testing.T) {

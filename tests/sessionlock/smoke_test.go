@@ -5,7 +5,7 @@ package sessionlock_test
 import (
 	"testing"
 
-	"github.com/bnema/puregotk/v4/sessionlock"
+	"bnema.dev/puregotk/v4/sessionlock"
 )
 
 func TestAvailable(t *testing.T) {

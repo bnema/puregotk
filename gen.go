@@ -6,8 +6,8 @@ import (
 	"strings"
 	"text/template"
 
-	"github.com/bnema/puregotk/pkg/gir/pass"
-	"github.com/bnema/puregotk/pkg/gir/util"
+	"bnema.dev/puregotk/pkg/gir/pass"
+	"bnema.dev/puregotk/pkg/gir/util"
 )
 
 //go:generate go run gen.go
@@ -24,7 +24,7 @@ func main() {
 		return nil
 	})
 
-	p, err := pass.New(girs, "github.com/bnema/puregotk/v4")
+	p, err := pass.New(girs, "bnema.dev/puregotk/v4")
 	if err != nil {
 		panic(err)
 	}

@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"reflect"
 
-	"github.com/bnema/purego"
+	"bnema.dev/purego"
 )
 
 func unrefCallback(fnPtr interface{}) error {

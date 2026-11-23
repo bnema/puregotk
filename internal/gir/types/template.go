@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/bnema/puregotk/internal/gir/util"
+	"bnema.dev/puregotk/internal/gir/util"
 )
 
 type argsTemplate struct {

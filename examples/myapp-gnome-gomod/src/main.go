@@ -5,8 +5,8 @@ package main
 import (
 	"os"
 
-	"github.com/bnema/puregotk/v4/gio"
-	"github.com/bnema/puregotk/v4/glib"
+	"bnema.dev/puregotk/v4/gio"
+	"bnema.dev/puregotk/v4/glib"
 )
 
 func init() {

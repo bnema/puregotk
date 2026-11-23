@@ -3,7 +3,7 @@ package gdk
 import (
 	"testing"
 
-	"github.com/bnema/puregotk/v4/glib"
+	"bnema.dev/puregotk/v4/glib"
 )
 
 func TestBuildWithDestroyNotifyPointerForwardsTransferredTexture(t *testing.T) {

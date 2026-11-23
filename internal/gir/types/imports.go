@@ -6,8 +6,8 @@ import (
 )
 
 const (
-	puregoModule = "github.com/bnema/purego"
-	coreModule   = "github.com/bnema/puregotk"
+	puregoModule = "bnema.dev/purego"
+	coreModule   = "bnema.dev/puregotk"
 )
 
 type ImportSet struct {

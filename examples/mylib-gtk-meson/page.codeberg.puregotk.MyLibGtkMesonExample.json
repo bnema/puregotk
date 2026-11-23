@@ -24,7 +24,7 @@
         {
           "type": "dir",
           "path": "../..",
-          "dest": "vendor/github.com/bnema/puregotk"
+          "dest": "vendor/bnema.dev/puregotk"
         },
         "go.mod.json"
       ]

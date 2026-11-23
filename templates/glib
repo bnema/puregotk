@@ -6,8 +6,8 @@ import (
 	"sync"
 	"unsafe"
 
-	"github.com/bnema/purego"
-	"github.com/bnema/puregotk/pkg/core"
+	"bnema.dev/purego"
+	"bnema.dev/puregotk/pkg/core"
 )
 
 var callbacks = struct {

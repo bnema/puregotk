@@ -1,6 +1,6 @@
 package util
 
-import "github.com/bnema/puregotk/internal/gir/util"
+import "bnema.dev/puregotk/internal/gir/util"
 
 var (
 	ConvertArgs                = util.ConvertArgs

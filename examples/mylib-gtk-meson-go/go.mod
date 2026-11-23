@@ -1,12 +1,12 @@
-module github.com/bnema/puregotk/examples/mylib-gtk-meson-go
+module bnema.dev/puregotk/examples/mylib-gtk-meson-go
 
 go 1.25.0
 
-replace github.com/bnema/puregotk v0.0.0-00010101000000-000000000000 => ../..
+replace bnema.dev/puregotk v0.0.0-00010101000000-000000000000 => ../..
 
 require (
-	github.com/bnema/purego v0.13.0-bnema.1
-	github.com/bnema/puregotk v0.0.0-00010101000000-000000000000
+	bnema.dev/purego v0.13.0-bnema.4
+	bnema.dev/puregotk v0.0.0-00010101000000-000000000000
 )
 
 require (

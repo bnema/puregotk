@@ -14,7 +14,7 @@ The runner creates detached worktrees for the two revisions, compiles the same
 helper source against each, and executes 10 fresh processes per revision. It
 balances order (five baseline-first and five head-first). Each blank process has
 `GODEBUG=inittrace=1`; `summary.txt` sums only inittrace rows whose package is
-`github.com/bnema/puregotk`, so it measures relevant pre-main binding work, not
+`bnema.dev/puregotk`, so it measures relevant pre-main binding work, not
 whole-process startup. It reports raw `(clock_ms, bytes, allocs)` samples and
 medians. Both first-use binaries must exit successfully.
 

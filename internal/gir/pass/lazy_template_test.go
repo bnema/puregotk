@@ -12,8 +12,8 @@ import (
 	"testing"
 	"text/template"
 
-	"github.com/bnema/puregotk/internal/gir/types"
-	"github.com/bnema/puregotk/internal/gir/util"
+	"bnema.dev/puregotk/internal/gir/types"
+	"bnema.dev/puregotk/internal/gir/util"
 )
 
 func TestFileHasBindingsIncludesTypeGetters(t *testing.T) {
@@ -47,7 +47,7 @@ func TestThrowingCallbackAccessorsAdaptHiddenError(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	p, err := New([]string{"../../../internal/gir/spec/GLib-2.0.gir"}, "github.com/bnema/puregotk/v4")
+	p, err := New([]string{"../../../internal/gir/spec/GLib-2.0.gir"}, "bnema.dev/puregotk/v4")
 	if err != nil {
 		t.Fatal(err)
 	}

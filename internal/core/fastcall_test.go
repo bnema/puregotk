@@ -5,8 +5,8 @@ package core
 import (
 	"testing"
 
-	"github.com/bnema/purego"
-	"github.com/bnema/puregotk/v4/gobject/types"
+	"bnema.dev/purego"
+	"bnema.dev/puregotk/v4/gobject/types"
 )
 
 // recorded holds the integer arguments of the last call into recorder.

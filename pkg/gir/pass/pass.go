@@ -1,6 +1,6 @@
 package pass
 
-import "github.com/bnema/puregotk/internal/gir/pass"
+import "bnema.dev/puregotk/internal/gir/pass"
 
 type (
 	Pass       = pass.Pass

@@ -3,9 +3,9 @@ package gobject
 import (
 	"testing"
 
-	"github.com/bnema/purego"
-	"github.com/bnema/puregotk/v4/glib"
-	"github.com/bnema/puregotk/v4/gobject/types"
+	"bnema.dev/purego"
+	"bnema.dev/puregotk/v4/glib"
+	"bnema.dev/puregotk/v4/gobject/types"
 )
 
 func TestSignalHandlerDisconnectReleasesTrackedCallback(t *testing.T) {

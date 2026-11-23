@@ -6,7 +6,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/bnema/puregotk/v4/gdk"
+	"bnema.dev/puregotk/v4/gdk"
 )
 
 func TestDmabufTextureBuilderRawDestroyNotifyBuildMethodExists(t *testing.T) {
