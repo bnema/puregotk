@@ -36,6 +36,12 @@ type LazyResolver struct {
 	mu        sync.Mutex
 	libraries map[string]*lazyLibrary
 	symbols   map[lazySymbolKey]*lazySymbol
+
+	// settled maps a target pointer to its finished resolution. Generated
+	// bindings call Register before every native call, so settled lets those
+	// calls skip reflection, the mutex and the keyed map once resolution has
+	// finished. Entries are stored only after the symbol's sync.Once returns.
+	settled sync.Map // map[uintptr]*lazySymbol
 }
 
 type lazyLibrary struct {
@@ -51,8 +57,10 @@ type lazySymbolKey struct {
 }
 
 type lazySymbol struct {
-	once sync.Once
-	err  error
+	once    sync.Once
+	err     error
+	library string
+	symbol  string
 }
 
 // NewLazyResolver constructs an isolated lazy resolver. All dependencies must
@@ -80,6 +88,11 @@ func (r *LazyResolver) Register(target any, library, symbol string) error {
 	if !value.IsValid() || value.Kind() != reflect.Ptr || value.IsNil() {
 		return fmt.Errorf("core: lazy symbol target must be a non-nil pointer")
 	}
+	if v, ok := r.settled.Load(value.Pointer()); ok {
+		if s := v.(*lazySymbol); s.library == library && s.symbol == symbol {
+			return s.err
+		}
+	}
 	key := lazySymbolKey{library: library, symbol: symbol, target: value.Pointer()}
 
 	r.mu.Lock()
@@ -93,7 +106,7 @@ func (r *LazyResolver) Register(target any, library, symbol string) error {
 			r.mu.Unlock()
 			return nil
 		}
-		state = &lazySymbol{}
+		state = &lazySymbol{library: library, symbol: symbol}
 		r.symbols[key] = state
 	}
 	r.mu.Unlock()
@@ -106,6 +119,7 @@ func (r *LazyResolver) Register(target any, library, symbol string) error {
 		}
 		state.err = r.resolve(target, libraries, symbol)
 	})
+	r.settled.Store(key.target, state)
 	return state.err
 }
 

@@ -35,6 +35,82 @@ func TestLazyResolverCachesLibraryAndSymbol(t *testing.T) {
 	}
 }
 
+func TestLazyResolverFastPathKeepsSymbolIdentity(t *testing.T) {
+	var resolved []string
+	resolver := core.NewLazyResolver(
+		func(string) ([]string, error) { return []string{"libdemo.so"}, nil },
+		func(string) (uintptr, error) { return 1, nil },
+		func(target any, _ []uintptr, symbol string) error {
+			resolved = append(resolved, symbol)
+			if symbol == "broken_symbol" {
+				return errors.New("missing")
+			}
+			*(target.(*func())) = func() {}
+			return nil
+		},
+	)
+	var first, second func()
+
+	for range 3 {
+		if err := resolver.Register(&first, "DEMO", "first_symbol"); err != nil {
+			t.Fatal(err)
+		}
+		if err := resolver.Register(&second, "DEMO", "broken_symbol"); err == nil {
+			t.Fatal("broken symbol registered without error after caching")
+		}
+	}
+	// A settled target asked for under a different symbol must not reuse the
+	// cached result of the first symbol.
+	if err := resolver.Register(&second, "DEMO", "other_symbol"); err != nil {
+		t.Fatalf("other symbol on a settled target: %v", err)
+	}
+	want := []string{"first_symbol", "broken_symbol", "other_symbol"}
+	if len(resolved) != len(want) {
+		t.Fatalf("resolved=%v, want %v", resolved, want)
+	}
+	for i := range want {
+		if resolved[i] != want[i] {
+			t.Fatalf("resolved=%v, want %v", resolved, want)
+		}
+	}
+}
+
+func TestLazyResolverFastPathConcurrentCallers(t *testing.T) {
+	var mu sync.Mutex
+	resolves := 0
+	resolver := core.NewLazyResolver(
+		func(string) ([]string, error) { return []string{"libdemo.so"}, nil },
+		func(string) (uintptr, error) { return 1, nil },
+		func(target any, _ []uintptr, _ string) error {
+			mu.Lock()
+			resolves++
+			mu.Unlock()
+			*(target.(*func() int)) = func() int { return 7 }
+			return nil
+		},
+	)
+	var target func() int
+	var wg sync.WaitGroup
+	for range 32 {
+		wg.Go(func() {
+			for range 200 {
+				if err := resolver.Register(&target, "DEMO", "demo_symbol"); err != nil {
+					t.Error(err)
+					return
+				}
+				if got := target(); got != 7 {
+					t.Errorf("target()=%d, want 7", got)
+					return
+				}
+			}
+		})
+	}
+	wg.Wait()
+	if resolves != 1 {
+		t.Fatalf("resolves=%d, want 1", resolves)
+	}
+}
+
 func TestLazyResolverPreservesPreRegisteredTarget(t *testing.T) {
 	called := false
 	target := func() { called = true }
